@@ -1,0 +1,88 @@
+<h1 style="text-align: center;">
+
+    {{(heroe.id)? 'Editar': 'Nuevo'}}
+
+
+    <small> {{heroe.superhero}}</small>
+</h1>
+
+<div fxLayout="row" fxLayouGap="40px">
+
+    <div fxFlex="50" fxLayout="column" fxLatout.xs="column">
+
+        <div fxLayout="row" fxLayoutGap="50px" fxLatout.xs="column">
+
+            <mat-form-field fxFlex="100">
+                <mat-label>Super heroe</mat-label>
+                <input matInput type="text" [(ngModel)]="heroe.superhero" required="">
+
+            </mat-form-field>
+
+            <mat-form-field fxFlex="100">
+                <mat-label>Alter Ego</mat-label>
+                <input matInput type="text" [(ngModel)]="heroe.alter_ego" required="">
+
+            </mat-form-field>
+
+        </div>
+
+        <div fxLayout="column">
+            <mat-form-field fxFlex="100">
+                <mat-label>Primera Aparicion</mat-label>
+                <input matInput type="text" [(ngModel)]="heroe.first_appearance" required="">
+
+            </mat-form-field>
+
+            <mat-form-field fxFlex="100">
+                <mat-label>Personaje</mat-label>
+                <input matInput type="text" [(ngModel)]="heroe.characters" required="">
+
+            </mat-form-field>
+
+            <mat-form-field fxFlex="100">
+                <mat-label>Creador</mat-label>
+                <mat-select [(ngModel)]="heroe.publisher" required>
+                    <mat-option *ngFor="let publisher of publisher" [value]="publisher.id">
+                        {{publisher.desc}}
+
+                    </mat-option>
+
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field fxFlex="100">
+                <mat-label>Foto Url</mat-label>
+                <input matInput type="url" [(ngModel)]="heroe.alt_img" required>
+            </mat-form-field>
+            <br>
+
+
+            <div fxLayout>
+
+                <button mat-raised-button mat-fab extended color="primary" (click)="guardar()">
+                    <mat-icon>edit</mat-icon>
+                    {{(heroe.id)? 'Actualizar': 'Crear'}}
+                </button>
+
+                <span class="mover_derecha"></span>
+
+                <button mat-button mat-fab extended color="warn" mat-raised-button (click)="borrarHeroe()">
+                    <mat-icon>remove</mat-icon>Borrar</button>
+
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <!-- segundo div de la derecha -->
+    <div fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="center" fxLayoutGap="20px">
+
+        <div fxFlex="20" fxFlex.lg="15" fxFlex.sm="30">
+            <img [src]="heroe | imagen">
+        </div>
+    </div>
+
+
+</div>
